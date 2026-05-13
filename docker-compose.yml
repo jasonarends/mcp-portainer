@@ -1,0 +1,18 @@
+services:
+  mcp-portainer:
+    image: ghcr.io/jasonarends/mcp-portainer:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORTAINER_URL: ${PORTAINER_URL}
+      PORTAINER_API_KEY: ${PORTAINER_API_KEY:-}
+      PORTAINER_USERNAME: ${PORTAINER_USERNAME:-}
+      PORTAINER_PASSWORD: ${PORTAINER_PASSWORD:-}
+      PORTAINER_VERIFY_SSL: ${PORTAINER_VERIFY_SSL:-true}
+      FASTMCP_TRANSPORT: streamable-http
+      FASTMCP_HOST: 0.0.0.0
+      FASTMCP_PORT: 8000
+    ports:
+      - "${MCP_PORT:-8000}:8000"

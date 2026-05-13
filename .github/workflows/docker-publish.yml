@@ -1,0 +1,53 @@
+name: Build and publish Docker image
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/mcp-portainer:latest
+            ghcr.io/${{ github.repository_owner }}/mcp-portainer:${{ github.ref_name }}
+          build-args: |
+            GIT_SHA=${{ github.sha }}
+            GIT_TAG=${{ github.ref_name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Pin version tag in docker-compose.yml
+        run: |
+          git checkout main
+          sed -i "s|image: ghcr.io/${{ github.repository_owner }}/mcp-portainer:.*|image: ghcr.io/${{ github.repository_owner }}/mcp-portainer:${{ github.ref_name }}|" docker-compose.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docker-compose.yml
+          git commit -m "chore: deploy ${{ github.ref_name }}"
+          git push origin main
