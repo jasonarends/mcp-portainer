@@ -38,3 +38,7 @@ htmlcov/
 # Distribution
 *.whl
 *.tar.gz
+.gitnexus
+.claude/
+CLAUDE.md
+AGENTS.md

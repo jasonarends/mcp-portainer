@@ -23,6 +23,19 @@ Works with **Claude Desktop**, **VS Code** (Continue, Copilot Chat), **Cursor**,
 
 ---
 
+## Prerequisites
+
+- **Python 3.11+**
+- **uv** — provides the `uvx` command used in all install options below
+
+  ```bash
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ```
+
+  If you see `ENOENT` or "command not found: uvx" errors in your MCP client, this is the fix.
+
+---
+
 ## Quick start
 
 ### Option A — uvx (no install required)
