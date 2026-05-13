@@ -78,6 +78,17 @@ All configuration is via environment variables (or a `.env` file in the working 
 
 ## Integrating with AI clients
 
+### Claude Code (CLI) — one-liner install
+
+```bash
+claude mcp add portainer -s user \
+  -e PORTAINER_URL=https://portainer.example.com \
+  -e PORTAINER_API_KEY=ptr_xxxxxxxxxxxxxxxxxxxx \
+  -- uvx --from git+https://github.com/jasonarends/mcp-portainer mcp-portainer
+```
+
+`-s user` makes it available across all your projects. `uvx` fetches and runs the package automatically — no manual install required.
+
 ### Claude Desktop
 
 Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
@@ -87,7 +98,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
   "mcpServers": {
     "portainer": {
       "command": "uvx",
-      "args": ["mcp-portainer"],
+      "args": ["--from", "git+https://github.com/jasonarends/mcp-portainer", "mcp-portainer"],
       "env": {
         "PORTAINER_URL": "https://portainer.example.com",
         "PORTAINER_API_KEY": "ptr_xxxxxxxxxxxxxxxxxxxx"
@@ -97,14 +108,7 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS)
 }
 ```
 
-### Claude Code (CLI)
-
-```bash
-claude mcp add portainer \
-  --command "uvx mcp-portainer" \
-  --env PORTAINER_URL=https://portainer.example.com \
-  --env PORTAINER_API_KEY=ptr_xxxx
-```
+### Claude Code (CLI) — manual config
 
 Or edit `.claude/settings.json` in your project:
 
@@ -113,7 +117,7 @@ Or edit `.claude/settings.json` in your project:
   "mcpServers": {
     "portainer": {
       "command": "uvx",
-      "args": ["mcp-portainer"],
+      "args": ["--from", "git+https://github.com/jasonarends/mcp-portainer", "mcp-portainer"],
       "env": {
         "PORTAINER_URL": "https://portainer.example.com",
         "PORTAINER_API_KEY": "ptr_xxxxxxxxxxxxxxxxxxxx"
@@ -133,7 +137,7 @@ Add to `.continue/config.json`:
     {
       "name": "portainer",
       "command": "uvx",
-      "args": ["mcp-portainer"],
+      "args": ["--from", "git+https://github.com/jasonarends/mcp-portainer", "mcp-portainer"],
       "env": {
         "PORTAINER_URL": "https://portainer.example.com",
         "PORTAINER_API_KEY": "ptr_xxxxxxxxxxxxxxxxxxxx"
@@ -152,7 +156,7 @@ Add to `~/.cursor/mcp.json`:
   "mcpServers": {
     "portainer": {
       "command": "uvx",
-      "args": ["mcp-portainer"],
+      "args": ["--from", "git+https://github.com/jasonarends/mcp-portainer", "mcp-portainer"],
       "env": {
         "PORTAINER_URL": "https://portainer.example.com",
         "PORTAINER_API_KEY": "ptr_xxxxxxxxxxxxxxxxxxxx"
@@ -171,7 +175,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
   "mcpServers": {
     "portainer": {
       "command": "uvx",
-      "args": ["mcp-portainer"],
+      "args": ["--from", "git+https://github.com/jasonarends/mcp-portainer", "mcp-portainer"],
       "env": {
         "PORTAINER_URL": "https://portainer.example.com",
         "PORTAINER_API_KEY": "ptr_xxxxxxxxxxxxxxxxxxxx"
